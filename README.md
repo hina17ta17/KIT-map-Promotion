@@ -2,7 +2,7 @@
 
 金沢工業大学 扇が丘キャンパスの案内アプリ **KIT map** の紹介ページです。
 
-- 公開ページ … <https://hina17ta17.github.io/kit-map-site/>
+- 公開ページ … <https://hina17ta17.github.io/map-senden/>
 - アプリ本体 … <https://kit-map.vercel.app/>
 
 ## このリポジトリの中身
