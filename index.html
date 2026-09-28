@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KIT map ｜ キャンパスの案内アプリ</title>
+<meta name="description" content="金沢工業大学 扇が丘キャンパスの案内アプリ KIT map の紹介。道案内、お気に入り、学内の情報。ブラウザで開くだけで使えます。">
+
+<!-- 共有したときに出る見た目 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="KIT map ｜ キャンパスの案内アプリ">
+<meta property="og:description" content="「どこ？」から始まる会話を、減らします。ブラウザで開くだけの、キャンパスの案内アプリ。">
+<meta property="og:image" content="https://hina17ta17.github.io/kit-map-site/poster.jpg">
+<meta property="og:url" content="https://hina17ta17.github.io/kit-map-site/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+
+<style>
+  /* 置き場所によらず同じ見え方になるよう、最低限だけそろえる */
+  :root {
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+
+<style>
+  /* ── 色。掲示板に貼った紙と、朱色のスタンプ ── */
+  :root {
+    --paper:   #f2f4ef;
+    --card:    #ffffff;
+    --ink:     #18222c;
+    --ink-2:   #4a5b68;
+    --ink-3:   #7c8d99;
+    --pop:     #e2452c;
+    --on-pop:  #ffffff;
+    --mint:    #14a276;
+    --sun:     #f6c445;
+    --rule:    #d8ded6;
+    --hard:    #18222c;
+
+    --round: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif;
+    --sans:  "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    --mono:  "IBM Plex Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #141a20;
+      --card:  #1c242c;
+      --ink:   #eef2ee;
+      --ink-2: #b0bec7;
+      --ink-3: #86959f;
+      --pop:   #ff6f52;
+      --on-pop:#1a0d09;
+      --mint:  #35d3a0;
+      --sun:   #ffd35c;
+      --rule:  #2e3a44;
+      --hard:  #000000;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #141a20;
+    --card:  #1c242c;
+    --ink:   #eef2ee;
+    --ink-2: #b0bec7;
+    --ink-3: #86959f;
+    --pop:   #ff6f52;
+    --on-pop:#1a0d09;
+    --mint:  #35d3a0;
+    --sun:   #ffd35c;
+    --rule:  #2e3a44;
+    --hard:  #000000;
+  }
+
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1060px; margin-inline: auto; padding-inline: 20px; }
+  h1, h2, h3 { font-family: var(--round); font-weight: 900; margin: 0; text-wrap: balance; line-height: 1.35; }
+  h2 { font-size: clamp(27px, 3.6vw, 38px); }
+  h3 { font-size: 19px; font-weight: 700; }
+  p { margin: 0; }
+  section { padding-block: clamp(44px, 6vw, 68px); }
+
+  /* 貼り紙 */
+  .sheet {
+    position: relative; background: var(--card);
+    border: 2px solid var(--hard); border-radius: 4px;
+    box-shadow: 6px 6px 0 var(--hard);
+    padding: clamp(22px, 3vw, 34px);
+  }
+  .tape {
+    position: absolute; top: -13px; left: 50%; translate: -50% 0;
+    background: var(--sun); color: #3a2a00;
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em;
+    padding: 3px 16px; border: 2px solid var(--hard); rotate: -1.4deg;
+    white-space: nowrap;
+  }
+  .tilt-a { rotate: -.7deg } .tilt-b { rotate: .6deg }
+
+  /* 表紙 */
+  .hero { padding-block: clamp(34px, 5vw, 56px) clamp(26px, 4vw, 40px); text-align: center; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; color: var(--ink-3); margin-bottom: 16px; }
+  .title { font-size: clamp(56px, 11vw, 104px); letter-spacing: .01em; line-height: .95; }
+  .title em { font-style: normal; color: var(--pop); }
+  .lead { font-family: var(--round); font-weight: 700; font-size: clamp(20px, 2.9vw, 28px); margin-top: 18px; }
+  .sub { color: var(--ink-2); max-width: 30em; margin: 12px auto 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 26px; }
+  .btn {
+    font-family: var(--round); font-weight: 700; font-size: 16px; text-decoration: none;
+    padding: 13px 26px; border: 2px solid var(--hard); border-radius: 4px;
+    box-shadow: 4px 4px 0 var(--hard); transition: translate .1s ease, box-shadow .1s ease;
+  }
+  .btn:active { translate: 3px 3px; box-shadow: 1px 1px 0 var(--hard); }
+  .btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+  .btn-pop { background: var(--pop); color: var(--on-pop); }
+  .btn-plain { background: var(--card); color: var(--ink); }
+
+  /* CM */
+  .cm { padding-top: 6px; }
+  .cm .sheet { padding: 14px 14px 18px; }
+  video { display: block; width: 100%; height: auto; border-radius: 2px; background: #0b1220; }
+  .cm-foot { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: space-between; align-items: center; padding: 14px 4px 0; }
+  .cm-foot .btn { font-size: 14px; padding: 8px 18px; box-shadow: 3px 3px 0 var(--hard); }
+  .cm-foot span { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+
+  /* あるある */
+  .bubbles { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 26px; }
+  .bubble { position: relative; background: var(--card); border: 2px solid var(--hard); border-radius: 14px; padding: 20px 22px; box-shadow: 5px 5px 0 var(--hard); }
+  .bubble::after { content: ""; position: absolute; left: 30px; bottom: -13px; width: 18px; height: 18px; background: var(--card); border-right: 2px solid var(--hard); border-bottom: 2px solid var(--hard); rotate: 45deg; }
+  .bubble b { font-family: var(--round); font-size: 17px; display: block; margin-bottom: 4px; }
+  .bubble p { color: var(--ink-2); font-size: 14.5px; line-height: 1.75; }
+  .bubble .who { font-family: var(--mono); font-size: 11px; color: var(--pop); letter-spacing: .08em; }
+
+  /* できること */
+  .cards { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
+  .card { background: var(--card); border: 2px solid var(--hard); border-radius: 4px; box-shadow: 5px 5px 0 var(--hard); padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .card .num { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); letter-spacing: .1em; }
+  .card .joke { font-family: var(--round); font-weight: 700; color: var(--pop); font-size: 15.5px; line-height: 1.6; }
+  .card p { color: var(--ink-2); font-size: 14.5px; line-height: 1.75; }
+  .card .tag { align-self: flex-start; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--mint); border: 1.5px solid currentColor; border-radius: 999px; padding: 1px 9px; }
+
+  /* 数 */
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+  .fig { text-align: center; border: 2px dashed var(--rule); border-radius: 4px; padding: 18px 6px; }
+  .fig b { display: block; font-family: var(--mono); font-size: clamp(28px, 4.2vw, 40px); color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .fig span { font-size: 13px; color: var(--ink-3); }
+
+  /* 使い方 */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; counter-reset: s; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step::before {
+    counter-increment: s; content: counter(s);
+    font-family: var(--round); font-weight: 900; font-size: 20px; color: var(--on-pop);
+    background: var(--pop); border: 2px solid var(--hard); border-radius: 999px;
+    width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; line-height: 1;
+  }
+  .step p { color: var(--ink-2); font-size: 14.5px; }
+
+  .stamp {
+    display: inline-block; font-family: var(--round); font-weight: 900;
+    color: var(--pop); border: 3px solid var(--pop); border-radius: 6px;
+    padding: 6px 16px; rotate: -3deg; font-size: 17px; margin-top: 22px;
+  }
+  .close { text-align: center; }
+  footer { border-top: 2px dashed var(--rule); padding-block: 26px 40px; color: var(--ink-3); font-size: 13px; }
+  .foot-row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none } }
+  @media (max-width: 820px) {
+    .bubbles, .cards, .steps, .figs { grid-template-columns: minmax(0, 1fr); }
+    .tilt-a, .tilt-b { rotate: 0deg }
+  }
+</style>
+
+<div class="wrap">
+
+  <!-- ══ 表紙 ══ -->
+  <section class="hero">
+    <p class="eyebrow">金沢工業大学 扇が丘キャンパス</p>
+    <h1 class="title">KIT<em> map</em></h1>
+    <p class="lead">「どこ？」から始まる会話を、減らします。</p>
+    <p class="sub">
+      KIT map は、キャンパスの案内アプリです。
+      入れるものはありません。ブラウザで開くだけ。端末の容量は1バイトも減りません。
+    </p>
+    <div class="cta">
+      <a class="btn btn-pop" href="https://kit-map.vercel.app/">地図をひらく</a>
+      <a class="btn btn-plain" href="#cm">CMを見る（60秒）</a>
+    </div>
+  </section>
+
+  <!-- ══ CM ══ -->
+  <section class="cm" id="cm">
+    <div class="sheet tilt-a">
+      <span class="tape">くり返し流れています／音は下のボタンで</span>
+      <video id="cm-video" autoplay muted loop playsinline controls preload="auto" poster="poster.jpg">
+        <source src="cm.mp4" type="video/mp4">
+        この表示が出ている場合、お使いの環境では動画を再生できません。
+      </video>
+      <div class="cm-foot">
+        <span>KIT map ／ 60秒</span>
+        <button id="sound" class="btn btn-plain" type="button">音を出す</button>
+        <span>図書館でご覧の方は、音量にご注意ください</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ あるある ══ -->
+  <section>
+    <h2>こういうこと、ありませんか。</h2>
+    <div class="bubbles">
+      <div class="bubble">
+        <span class="who">待ち合わせ</span>
+        <b>「23号館の302ね」</b>
+        <p>返事はしました。分かったとは言っていません。歩きながら地図を開くことになります。</p>
+      </div>
+      <div class="bubble">
+        <span class="who">毎週おなじ</span>
+        <b>毎日行く場所を、毎日探す</b>
+        <p>場所は覚えているはずなのに、近くまで来ると自信がなくなる。あの数十秒です。</p>
+      </div>
+      <div class="bubble">
+        <span class="who">空きコマ</span>
+        <b>3階まで上がって、埋まっている</b>
+        <p>空いてそうな教室を、勘で探しに行く。そして階段を下りてくる。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ できること ══ -->
+  <section>
+    <h2>できること、ぜんぶ。</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>道案内</h3>
+        <p class="joke">押す、押す、歩く。以上です。</p>
+        <p>地図の名前をふたつ押すだけ。距離と、歩いて何分かが出ます。現在地からそのまま案内できます。</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>中を通る／通らない</h3>
+        <p class="joke">雨の日の抜け道が、知っている人だけの特権なのは不公平なので。</p>
+        <p>建物の中を抜ける道すじと、外を回る道すじを選べます。開いていない時間帯は外を回れます。</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>お気に入り</h3>
+        <p class="joke">「どこだっけ」を、星ひとつで終わらせます。</p>
+        <p>よく行く場所に印を付けると、入力欄と建物一覧のいちばん上に出ます。</p>
+      </div>
+      <div class="card">
+        <span class="num">04</span>
+        <h3>呼び方を変えられる</h3>
+        <p class="joke">みんなが「夢考房」と呼ぶのに、地図だけが「41号館」と言い張るのをやめました。</p>
+        <p>自分の呼び方に付け替えると、地図にも一覧にもその名前で出ます。その名前のまま検索もできます。</p>
+      </div>
+      <div class="card">
+        <span class="num">05</span>
+        <h3>学内の情報</h3>
+        <span class="tag">承認された学生・教職員</span>
+        <p class="joke">地図のついでに、今日のごはんまで。</p>
+        <p>その日の食堂のメニュー、時間割、いま空いている教室、課外活動の予定。同じ画面から開けます。</p>
+      </div>
+      <div class="card">
+        <span class="num">06</span>
+        <h3>日本語 / English</h3>
+        <p class="joke">説明するより、画面を見せたほうが早い。</p>
+        <p>画面の文字も、建物の名前も切り替わります。留学生にも、学外から来た人にも渡せます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 使い方 ══ -->
+  <section>
+    <h2>使い方は、3つだけ。</h2>
+    <div class="steps">
+      <div class="step">
+        <div>
+          <h3>ひらく</h3>
+          <p>リンクを開くだけ。アカウントも取得も要りません。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>押す</h3>
+          <p>地図の名前を押すか、号館・部屋番号・建物名で探します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>歩く</h3>
+          <p>道すじと残りの距離が出ます。着いたら知らせます。</p>
+        </div>
+      </div>
+    </div>
+    <p class="stamp">説明、以上。</p>
+    <p style="color:var(--ink-3); font-size:13.5px; margin-top:16px">
+      学内の情報（食堂・時間割・空き教室・課外活動）を見るには、学生・教職員としての承認が必要です。
+      審査をするのは kit-agent という名前の仕組みで、押したその場で結果が出ます。所要 1.7ミリ秒、機嫌の波もありません。
+    </p>
+  </section>
+
+  <!-- ══ 締め ══ -->
+  <section class="close">
+    <h2>それでも迷ったときは、<br>地図のせいにしてください。</h2>
+    <p class="sub" style="margin-top:14px">直します。</p>
+    <div class="cta">
+      <a class="btn btn-pop" href="https://kit-map.vercel.app/">地図をひらく</a>
+    </div>
+    <p class="eyebrow" style="margin-top:18px">kit-map.vercel.app</p>
+  </section>
+
+  <footer>
+    <div class="foot-row">
+      <span>KIT map ／ 金沢工業大学 扇が丘キャンパスの案内アプリ</span>
+      <span>地図の下地：国土地理院タイル</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  /*
+    動画は音なしで自動再生し、終わったら最初から流れる（loop）。
+    音つきの自動再生はブラウザが止めるので、音はこのボタンから出す。
+  */
+  (function () {
+    var v = document.getElementById("cm-video");
+    var b = document.getElementById("sound");
+    if (!v || !b) return;
+    b.addEventListener("click", function () {
+      try {
+        v.muted = !v.muted;
+        b.textContent = v.muted ? "音を出す" : "音を消す";
+        if (v.paused) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      } catch (e) {}
+    });
+  })();
+</script>
+
+</body>
+</html>
