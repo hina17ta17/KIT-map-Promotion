@@ -203,7 +203,13 @@
     <div class="sheet tilt-a">
       <span class="tape">くり返し流れています／音は下のボタンで</span>
       <video id="cm-video" autoplay muted loop playsinline controls preload="auto" poster="poster.jpg">
-        <source src="cm.mp4" type="video/mp4">
+        <!--
+          ?v=2 は、見ている人の端末に残っている古い動画を使わせないための印。
+          名前が同じだと、前に開いた人にはしばらく古いほうが出る。
+          今回の差し替えは、映り込んでいたメールアドレスを隠すためのものなので、
+          古いほうを見せ続けるわけにいかない。
+        -->
+        <source src="cm.mp4?v=2" type="video/mp4">
         この表示が出ている場合、お使いの環境では動画を再生できません。
       </video>
       <div class="cm-foot">
