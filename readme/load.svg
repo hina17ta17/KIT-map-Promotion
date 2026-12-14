@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" role="img" aria-label="ページを開くと表紙の絵（39KB）だけを読み、押したときだけCM（3.4MB）を読み込む">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00447E"/></marker></defs>
+  <rect width="760" height="170" rx="18" fill="#FBF8F1"/>
+  <g font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Meiryo',sans-serif" text-anchor="middle">
+    <rect x="30" y="40" width="190" height="90" rx="16" fill="#fff" stroke="#00447E" stroke-width="3"/>
+    <text x="125" y="80" font-size="20" font-weight="700" fill="#00447E">ページを開く</text>
+    <text x="125" y="108" font-size="15" fill="#80A1BF">だれでも</text>
+    <rect x="285" y="40" width="190" height="90" rx="16" fill="#E5ECF2" stroke="#00447E" stroke-width="3"/>
+    <text x="380" y="80" font-size="20" font-weight="700" fill="#00447E">表紙の絵だけ</text>
+    <text x="380" y="108" font-size="15" fill="#00447E">39KB</text>
+    <rect x="540" y="40" width="190" height="90" rx="16" fill="#AA965C" stroke="#00447E" stroke-width="3"/>
+    <text x="635" y="80" font-size="20" font-weight="700" fill="#fff">▶ 押したら CM</text>
+    <text x="635" y="108" font-size="15" fill="#fff">3.4MB</text>
+    <line x1="222" y1="85" x2="281" y2="85" stroke="#00447E" stroke-width="3" marker-end="url(#a)"/>
+    <line x1="477" y1="85" x2="536" y2="85" stroke="#00447E" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#a)"/>
+    <text x="507" y="30" font-size="13" fill="#80A1BF">押した人だけ</text>
+  </g>
+</svg>

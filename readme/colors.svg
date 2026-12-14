@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 130" role="img" aria-label="使っている色：紺 #00447E、金 #AA965C、うすい青 #CEDBE6、もっとうすい青 #E5ECF2、温かい白 #FBF8F1">
+  <rect width="760" height="130" rx="18" fill="#fff"/>
+  <g font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Meiryo',sans-serif" text-anchor="middle">
+    <rect x="25" y="20" width="130" height="60" rx="14" fill="#00447E"/>
+    <text x="90" y="104" font-size="16" font-weight="700" fill="#00447E">紺</text><text x="90" y="122" font-size="12" fill="#80A1BF">#00447E</text>
+    <rect x="170" y="20" width="130" height="60" rx="14" fill="#AA965C"/>
+    <text x="235" y="104" font-size="16" font-weight="700" fill="#00447E">金</text><text x="235" y="122" font-size="12" fill="#80A1BF">#AA965C</text>
+    <rect x="315" y="20" width="130" height="60" rx="14" fill="#CEDBE6"/>
+    <text x="380" y="104" font-size="16" font-weight="700" fill="#00447E">うすい青</text><text x="380" y="122" font-size="12" fill="#80A1BF">#CEDBE6</text>
+    <rect x="460" y="20" width="130" height="60" rx="14" fill="#E5ECF2"/>
+    <text x="525" y="104" font-size="16" font-weight="700" fill="#00447E">もっとうすい青</text><text x="525" y="122" font-size="12" fill="#80A1BF">#E5ECF2</text>
+    <rect x="605" y="20" width="130" height="60" rx="14" fill="#FBF8F1" stroke="#CEDBE6" stroke-width="2"/>
+    <text x="670" y="104" font-size="16" font-weight="700" fill="#00447E">温かい白（地）</text><text x="670" y="122" font-size="12" fill="#80A1BF">#FBF8F1</text>
+  </g>
+</svg>
