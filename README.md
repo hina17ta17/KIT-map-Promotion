@@ -6,7 +6,7 @@
 
 | 紹介ページ | アプリ本体 |
 |---|---|
-| <https://kit-map-senden.pages.dev/> | <https://kit-map.vercel.app/> |
+| <https://kit-map-promotion.pages.dev/> | <https://kit-map.vercel.app/> |
 
 ---
 
@@ -64,15 +64,17 @@
 
 ## 公開のしかた
 
-置き場は **Cloudflare Pages**（プロジェクト `kit-map-senden`）。上の表の `readme/` 以外を `dist/` に写して送ります（PowerShell）。
+置き場は **Cloudflare Pages**（プロジェクト `kit-map-promotion`）。上の表の `readme/` 以外を `dist/` に写して送ります（PowerShell）。
 
 ```powershell
 Remove-Item dist -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force dist
 Copy-Item index.html, cm.mp4, poster.jpg dist
 Copy-Item img, cm15 dist -Recurse
-npx wrangler pages deploy dist --project-name kit-map-senden --branch main
+npx wrangler pages deploy dist --project-name kit-map-promotion --branch main
 ```
+
+前の住所 `kit-map-senden.pages.dev` は、開くと新しい住所へ送り返すだけのページにしてあります（`redirect-old/`。中身は `_redirects` の1行）。
 
 ---
 
