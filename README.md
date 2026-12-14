@@ -57,19 +57,20 @@
 | `cm.mp4` | CM（60秒・3.4MB） |
 | `poster.jpg` | CM の表紙（39KB） |
 | `img/route.jpg` | 表紙のスマホの中の画面 |
+| `cm15/` | 15秒の CM 5本（`guide`・`facility`・`favorite`・`custom`・`more` の .mp4）。アプリの README から開く |
 | `readme/` | この説明の画像（ページでは使わない） |
 
 ---
 
 ## 公開のしかた
 
-置き場は **Cloudflare Pages**（プロジェクト `kit-map-senden`）。上の表の4つだけを `dist/` に写して送ります（PowerShell）。
+置き場は **Cloudflare Pages**（プロジェクト `kit-map-senden`）。上の表の `readme/` 以外を `dist/` に写して送ります（PowerShell）。
 
 ```powershell
 Remove-Item dist -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force dist
 Copy-Item index.html, cm.mp4, poster.jpg dist
-Copy-Item img dist -Recurse
+Copy-Item img, cm15 dist -Recurse
 npx wrangler pages deploy dist --project-name kit-map-senden --branch main
 ```
 
