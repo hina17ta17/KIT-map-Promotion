@@ -6,7 +6,7 @@
 
 | 紹介ページ | アプリ本体 |
 |---|---|
-| <https://hina17ta17.github.io/map-senden/> | <https://kit-map.vercel.app/> |
+| <https://kit-map-senden.pages.dev/> | <https://kit-map.vercel.app/> |
 
 ---
 
@@ -58,6 +58,20 @@
 | `poster.jpg` | CM の表紙（39KB） |
 | `img/route.jpg` | 表紙のスマホの中の画面 |
 | `readme/` | この説明の画像（ページでは使わない） |
+
+---
+
+## 公開のしかた
+
+置き場は **Cloudflare Pages**（プロジェクト `kit-map-senden`）。上の表の4つだけを `dist/` に写して送ります（PowerShell）。
+
+```powershell
+Remove-Item dist -Recurse -Force -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force dist
+Copy-Item index.html, cm.mp4, poster.jpg dist
+Copy-Item img dist -Recurse
+npx wrangler pages deploy dist --project-name kit-map-senden --branch main
+```
 
 ---
 

@@ -1,0 +1,4 @@
+# Cloudflare へ送るときに作る、公開用のフォルダ（中身は index.html・cm.mp4・poster.jpg・img のコピー）
+/dist/
+# Cloudflare の道具（wrangler）が手元に作るもの
+/.wrangler/
