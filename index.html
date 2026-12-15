@@ -179,7 +179,14 @@
   .play-text { font-weight: 900; font-size: 15px; background: #fff; color: var(--navy); border: 2.5px solid var(--navy); border-radius: 999px; padding: 6px 18px; }
   .cm-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; align-items: center; padding: 14px 6px 0; font-size: 13.5px; color: var(--ink-2); }
   .cm-foot .btn { font-size: 14px; padding: 6px 16px; border-width: 2.5px; border-radius: 12px; }
-  .cm-pin { position: absolute; right: 6px; top: -88px; }
+  /*
+    CM の箱の上に座るピン。箱から最大 100px（跳ねる 12px を足して）上にはみ出す。
+    section は横だけ切る（overflow-x: clip）が、iPhone の Safari では縦まで切られることがあり、
+    スマホでピンの頭が欠けていた。ピンがまるごと section の中に入るよう、上の余白を広げる。
+    前の section（スマホの絵）より手前に描く。
+  */
+  .cm { padding-top: 116px; }
+  .cm-pin { position: absolute; right: 6px; top: -88px; z-index: 2; }
   .cm-pin .say { position: absolute; right: 86px; top: 4px; white-space: nowrap; font-size: 16px; }
 
   /* ── こういうこと ── */
