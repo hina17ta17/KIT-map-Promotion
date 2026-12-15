@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">
+  <title>KIT map のピンの顔（アイコン用）</title>
+  <!-- 丸いアイコン。SNS のアイコンなど、四角や丸で切り抜かれる所に使う -->
+  <circle cx="50" cy="50" r="48" fill="#00447E" stroke="#002B52" stroke-width="3"/>
+  <circle cx="50" cy="50" r="33" fill="#FFFFFF"/>
+  <ellipse cx="38.6" cy="47.7" rx="5" ry="5.9" fill="#1B2A3A"/>
+  <ellipse cx="61.4" cy="47.7" rx="5" ry="5.9" fill="#1B2A3A"/>
+  <ellipse cx="28.4" cy="59.1" rx="6.8" ry="4.1" fill="#F4A6B5"/>
+  <ellipse cx="71.6" cy="59.1" rx="6.8" ry="4.1" fill="#F4A6B5"/>
+  <path d="M42 59.1 Q50 68.2 58 59.1" stroke="#1B2A3A" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+</svg>

@@ -49,6 +49,23 @@
 
 ---
 
+## イメージキャラクター（ピン）
+
+<img src="img/mascot/pin-512.png" alt="KIT map のピン。紺の地図のピンに、白い丸い顔。黒い目、ピンクのほっぺ、にっこりした口" width="160"> <img src="img/mascot/face-512.png" alt="ピンの顔だけの丸いアイコン" width="160">
+
+KIT map のイメージキャラクター。地図のピンの形で、KIT の紺に白い顔。ページの中では、まばたきとジャンプをする。
+
+| ファイル | 使いどころ |
+|---|---|
+| `img/mascot/pin.svg` | 全身（足もとの影つき）。大きさを変えてもぼやけない元の絵 |
+| `img/mascot/pin-1024.png`・`pin-512.png` | 全身の画像（背景は透明）。スライドや資料に貼るとき |
+| `img/mascot/face.svg`・`face-512.png` | 顔だけの丸いアイコン（背景は透明）。SNS のアイコンなど |
+
+色：からだ `#00447E`（ふち `#002B52`）・顔 `#FFFFFF`・目と口 `#1B2A3A`・ほっぺ `#F4A6B5`。
+公開すると `https://kit-map-promotion.pages.dev/img/mascot/pin-512.png` のように開ける。
+
+---
+
 ## ファイル
 
 | ファイル | 中身 |
@@ -57,6 +74,7 @@
 | `cm.mp4` | CM（60秒・3.4MB） |
 | `poster.jpg` | CM の表紙（39KB） |
 | `img/route.jpg` | 表紙のスマホの中の画面 |
+| `img/mascot/` | イメージキャラクター（ピン）の画像。上の「イメージキャラクター」 |
 | `cm15/` | 15秒の CM 5本（`guide`・`facility`・`favorite`・`custom`・`more` の .mp4）。アプリの README から開く |
 | `readme/` | この説明の画像（ページでは使わない） |
 

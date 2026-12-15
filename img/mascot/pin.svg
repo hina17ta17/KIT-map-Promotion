@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="400" height="560">
+  <title>KIT map のピン（イメージキャラクター）</title>
+  <!-- 足もとの影 -->
+  <ellipse cx="50" cy="134" rx="22" ry="5" fill="#002B52" fill-opacity="0.16"/>
+  <!-- からだ（地図のピン。KIT の紺） -->
+  <path d="M50 128 C 34 104, 8 82, 8 50 A 42 42 0 1 1 92 50 C 92 82, 66 104, 50 128 Z" fill="#00447E" stroke="#002B52" stroke-width="3"/>
+  <!-- かお -->
+  <circle cx="50" cy="50" r="29" fill="#FFFFFF"/>
+  <ellipse cx="40" cy="48" rx="4.4" ry="5.2" fill="#1B2A3A"/>
+  <ellipse cx="60" cy="48" rx="4.4" ry="5.2" fill="#1B2A3A"/>
+  <ellipse cx="31" cy="58" rx="6" ry="3.6" fill="#F4A6B5"/>
+  <ellipse cx="69" cy="58" rx="6" ry="3.6" fill="#F4A6B5"/>
+  <path d="M43 58 Q50 66 57 58" stroke="#1B2A3A" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>
